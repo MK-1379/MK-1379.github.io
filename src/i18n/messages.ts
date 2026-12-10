@@ -54,7 +54,6 @@ const es = {
     close: 'Cerrar panel',
     objects: {
       lolstats: 'monitor',
-      bracketly: 'trofeo',
       kumafy: 'altavoz',
       cv: 'folios',
       about: 'foto',
@@ -167,7 +166,6 @@ const en: typeof es = {
     close: 'Close panel',
     objects: {
       lolstats: 'monitor',
-      bracketly: 'trophy',
       kumafy: 'speaker',
       cv: 'papers',
       about: 'photo',

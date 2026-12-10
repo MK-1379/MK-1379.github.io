@@ -19,15 +19,15 @@ export const profile: Profile = {
       en: 'Frontend with React, TypeScript and Tailwind CSS: reusable components, TanStack Query, validated forms and animations. When needed, I also build the backend with Node.js, Express and MySQL.',
     },
     {
-      es: 'Dos aplicaciones en producción con tests, CI y despliegue automático: Bracketly y LoLStats.',
-      en: 'Two apps in production with tests, CI and automatic deploys: Bracketly and LoLStats.',
+      es: 'LoLStats, una aplicación en producción con tests, CI y despliegue automático.',
+      en: 'LoLStats, an app in production with tests, CI and automatic deploys.',
     },
     {
       es: 'Inglés B2 certificado (Cambridge B2 First).',
       en: 'Certified B2 English (Cambridge B2 First).',
     },
   ],
-  automatedTests: 190,
+  automatedTests: 180,
   email: 'mariodiaz2007@gmail.com',
   github: 'https://github.com/MK-1379',
   linkedin: 'https://www.linkedin.com/in/mario-díaz-gonzález-561a99234/',

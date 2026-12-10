@@ -4,7 +4,6 @@ import type { DeskItemId } from '@/scenes/deskItems'
 
 const projectSlugs: Partial<Record<DeskItemId, string>> = {
   lolstats: 'lolstats',
-  bracketly: 'bracketly',
   kumafy: 'kumafy',
 }
 

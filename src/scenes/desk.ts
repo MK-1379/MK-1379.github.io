@@ -374,7 +374,7 @@ export function buildDesk(THREE: Three, options: DeskOptions = {}): Desk {
     handle.rotation.z = (side * -Math.PI) / 2
   }
   trophy.position.set(1.6, 0, -2.25)
-  addItem('bracketly', trophy, [1.6, 3.05, -2.25])
+  scene.add(trophy)
 
   const speaker = new THREE.Group()
   addBox([0.62, 1.05, 0.55], materials.dark, [0, 2.15, 0], speaker)
@@ -629,9 +629,6 @@ export function buildDesk(THREE: Three, options: DeskOptions = {}): Desk {
   }
 
   function animateReactions(state: DeskState) {
-    const spin = since('bracketly')
-    trophy.rotation.y = easeOutCubic(clamp01(spin / 1.2)) * Math.PI * 2
-
     const flutter = since('cv')
     sheets.forEach(({ sheet, baseY }, index) => {
       const wave = progress(flutter, index * 0.07, 0.7)

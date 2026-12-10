@@ -1,6 +1,5 @@
 export const deskItemIds = [
   'lolstats',
-  'bracketly',
   'kumafy',
   'cv',
   'about',
