@@ -6,21 +6,21 @@ export const projects: Project[] = [
     title: 'LoLStats',
     context: { es: 'Proyecto personal', en: 'Personal project' },
     summary: {
-      es: 'Aplicación web con mis estadísticas de League of Legends: rango en SoloQ y Flex con mi peak, maestrías, historial con el marcador de cada partida, una puntuación propia de 0 a 10 y un coach que me da consejos con IA',
-      en: 'Web app with my League of Legends stats: SoloQ and Flex rank with my peak, champion mastery, match history with a per-match scoreboard, a custom 0 to 10 score and an AI coach that gives me tips',
+      es: 'Aplicación web con mis estadísticas de League of Legends de toda la temporada: rango en SoloQ y Flex con mi peak, historial agrupado por sesiones, el marcador y la gráfica de oro de cada partida, builds y enfrentamientos por campeón, una puntuación propia de 0 a 10 y un coach con IA',
+      en: 'Web app with my League of Legends stats for the whole season: SoloQ and Flex rank with my peak, match history grouped into play sessions, the scoreboard and gold graph of every match, builds and matchups per champion, a custom 0 to 10 score and an AI coach',
     },
     highlights: [
       {
-        es: 'Frontend en React y TypeScript con TanStack Query: un filtro SoloQ/Flex global con Context vuelve a pedir los datos de todas las pestañas, y las animaciones respetan "reducir movimiento"',
-        en: 'React and TypeScript frontend with TanStack Query: a global SoloQ/Flex filter built with Context refetches every tab, and animations respect "reduce motion"',
+        es: 'Frontend en React y TypeScript con TanStack Query, React Router y Recharts: un filtro SoloQ/Flex global con Context, gráficas con su tabla accesible y animaciones que respetan "reducir movimiento"',
+        en: 'React and TypeScript frontend with TanStack Query, React Router and Recharts: a global SoloQ/Flex filter built with Context, charts with an accessible table view and animations that respect "reduce motion"',
       },
       {
-        es: 'Worker con node-cron que sincroniza partidas, rangos y maestrías con la API de Riot cada 30 minutos',
-        en: 'node-cron worker that syncs matches, ranks and champion mastery from the Riot API every 30 minutes',
+        es: 'Worker con node-cron y un limitador de peticiones propio que descarga partidas, rangos, timelines y partidas de Master+ de la API de Riot sin pasarse del límite de la clave',
+        en: 'node-cron worker with its own rate limiter that downloads matches, ranks, timelines and Master+ games from the Riot API without going over the key limits',
       },
       {
-        es: 'API REST con Express, Zod y Prisma sobre MySQL; 124 tests con Vitest, Testing Library y Supertest; Docker Compose y despliegue automático con GitHub Actions',
-        en: 'REST API with Express, Zod and Prisma on MySQL; 124 tests with Vitest, Testing Library and Supertest; Docker Compose and automatic deployment with GitHub Actions',
+        es: 'API REST con Express, Zod y Prisma sobre MySQL; más de 300 tests con Vitest, Testing Library y Supertest; Docker Compose y despliegue automático con GitHub Actions',
+        en: 'REST API with Express, Zod and Prisma on MySQL; over 300 tests with Vitest, Testing Library and Supertest; Docker Compose and automatic deployment with GitHub Actions',
       },
     ],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express', 'Prisma', 'MySQL', 'Docker'],
@@ -30,8 +30,8 @@ export const projects: Project[] = [
     image: {
       src: '/img/projects/lolstats.webp',
       alt: {
-        es: 'Resumen de LoLStats con la clasificatoria, los campeones más jugados y el historial de partidas',
-        en: 'LoLStats overview with ranked status, most played champions and match history',
+        es: 'Resumen de LoLStats con la clasificatoria, la forma en las últimas 20 partidas y el historial de partidas',
+        en: 'LoLStats overview with ranked status, form over the last 20 matches and match history',
       },
       width: 1186,
       height: 650,
