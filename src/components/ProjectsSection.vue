@@ -128,7 +128,7 @@ function resetShot(event: PointerEvent) {
               <div
                 v-if="project.image"
                 class="project-shot self-start rounded-md lg:mt-8"
-                :class="project.image.height > project.image.width ? 'w-full max-w-56 lg:mx-auto' : 'w-full'"
+                :class="project.image.height > project.image.width * 1.6 ? 'w-full max-w-56 lg:mx-auto' : 'w-full'"
                 @pointermove="tiltShot"
                 @pointerleave="resetShot"
               >

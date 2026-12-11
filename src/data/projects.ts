@@ -33,8 +33,8 @@ export const projects: Project[] = [
         es: 'Resumen de LoLStats con la clasificatoria, la forma en las últimas 20 partidas y el historial de partidas',
         en: 'LoLStats overview with ranked status, form over the last 20 matches and match history',
       },
-      width: 1186,
-      height: 650,
+      width: 1240,
+      height: 1849,
     },
   },
   {
