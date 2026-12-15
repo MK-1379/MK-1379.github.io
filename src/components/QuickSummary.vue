@@ -3,8 +3,6 @@ import { ref } from 'vue'
 import { profile } from '@/data/profile'
 import { useLocale } from '@/i18n/locale'
 import { vMagnetic } from '@/directives/magnetic'
-import { TimerIcon } from '@animateicons/vue/lucide'
-import AnimatedIcon from '@/components/AnimatedIcon.vue'
 
 const { t, tr } = useLocale()
 
@@ -31,7 +29,6 @@ function onDialogClick(event: MouseEvent) {
     aria-haspopup="dialog"
     @click="open"
   >
-    <AnimatedIcon :icon="TimerIcon" class="text-accent" />
     {{ t.summary.open }}
   </button>
 
@@ -44,8 +41,7 @@ function onDialogClick(event: MouseEvent) {
     <div class="p-6 md:p-8">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="font-mono text-xs text-accent">{{ t.summary.eyebrow }}</p>
-          <h2 id="resumen-titulo" class="mt-1 font-display text-2xl font-bold tracking-tight">
+          <h2 id="resumen-titulo" class="font-display text-2xl font-bold tracking-tight">
             {{ t.summary.title }}
           </h2>
         </div>
@@ -69,14 +65,6 @@ function onDialogClick(event: MouseEvent) {
           </svg>
         </button>
       </div>
-
-      <p
-        v-if="profile.availability"
-        class="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400"
-      >
-        <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-        {{ tr(profile.availability) }}
-      </p>
 
       <ul class="mt-5 list-disc space-y-2 pl-5 text-muted marker:text-accent">
         <li v-for="item in profile.summary" :key="item.es">{{ tr(item) }}</li>

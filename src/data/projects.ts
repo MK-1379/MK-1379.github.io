@@ -4,7 +4,6 @@ export const projects: Project[] = [
   {
     slug: 'lolstats',
     title: 'LoLStats',
-    context: { es: 'Proyecto personal', en: 'Personal project' },
     summary: {
       es: 'Aplicación web con mis estadísticas de League of Legends de toda la temporada: rango en SoloQ y Flex con mi peak, historial agrupado por sesiones, el marcador y la gráfica de oro de cada partida, builds y enfrentamientos por campeón, una puntuación propia de 0 a 10 y un coach con IA',
       en: 'Web app with my League of Legends stats for the whole season: SoloQ and Flex rank with my peak, match history grouped into play sessions, the scoreboard and gold graph of every match, builds and matchups per champion, a custom 0 to 10 score and an AI coach',
@@ -26,7 +25,6 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express', 'Prisma', 'MySQL', 'Docker'],
     repo: 'https://github.com/MK-1379/lol-stats',
     demo: 'https://lolstats-mk.duckdns.org',
-    hosting: 'Oracle Cloud',
     image: {
       src: '/img/projects/lolstats.webp',
       alt: {
@@ -40,7 +38,6 @@ export const projects: Project[] = [
   {
     slug: 'kumafy',
     title: 'Kumafy',
-    context: { es: 'Proyecto personal', en: 'Personal project' },
     summary: {
       es: 'Reproductor de música de escritorio con visualizador de audio en tiempo real, listas por género y la opción de abrir tus propios archivos. También funciona en el navegador',
       en: 'Desktop music player with a live audio visualizer, genre playlists and the option to open your own files. It also runs in the browser',
@@ -62,7 +59,6 @@ export const projects: Project[] = [
     stack: ['Electron', 'JavaScript', 'HTML', 'CSS', 'Vitest', 'GitHub Actions', 'electron-builder'],
     repo: 'https://github.com/MK-1379/kumafy',
     demo: 'https://mk-1379.github.io/kumafy/',
-    hosting: 'GitHub Pages',
     download: 'https://github.com/MK-1379/kumafy/releases/latest',
     image: {
       src: '/img/projects/kumafy.webp',

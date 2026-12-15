@@ -3,11 +3,9 @@ import type { Profile } from '@/types'
 export const profile: Profile = {
   name: 'Mario Díaz González',
   role: { es: 'Desarrollador Frontend Junior', en: 'Junior Frontend Developer' },
-  location: 'Logroño, La Rioja',
-  status: { es: 'Estudiante de 2º de DAW', en: '2nd-year Web Development student' },
   tagline: {
-    es: 'Desarrollo interfaces web modernas, responsive y accesibles con React, TypeScript y Vue, y sé conectarlas a un backend con Node.js.',
-    en: 'I build modern, responsive and accessible web interfaces with React, TypeScript and Vue, and I can connect them to a Node.js backend.',
+    es: 'Estudio 2º de DAW en Logroño. Desarrollo interfaces web modernas, responsive y accesibles con React, TypeScript y Vue, y sé conectarlas a un backend con Node.js.',
+    en: "I'm a 2nd-year Web Development student in Logroño. I build modern, responsive and accessible web interfaces with React, TypeScript and Vue, and I can connect them to a Node.js backend.",
   },
   summary: [
     {
@@ -27,7 +25,6 @@ export const profile: Profile = {
       en: 'Certified B2 English (Cambridge B2 First).',
     },
   ],
-  automatedTests: 180,
   email: 'mariodiaz2007@gmail.com',
   github: 'https://github.com/MK-1379',
   linkedin: 'https://www.linkedin.com/in/mario-díaz-gonzález-561a99234/',

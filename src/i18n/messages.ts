@@ -24,12 +24,6 @@ const es = {
     projects: 'Ver proyectos',
     cv: 'Descargar CV',
     cvSr: ' en PDF',
-    highlights: 'Datos destacados',
-    stats: {
-      tests: 'tests automatizados',
-      internship: 'prácticas de frontend',
-      english: 'inglés certificado',
-    },
   },
   cvFile: '/CV-Mario-Diaz-Gonzalez.pdf',
   experience: { title: 'Experiencia', newTab: ' (se abre en una pestaña nueva)' },
@@ -42,13 +36,7 @@ const es = {
     demoSr: (title: string) => ` de ${title}`,
     download: 'Descargar',
     downloadSr: (title: string) => ` ${title} para Windows`,
-    status: {
-      label: 'Estado del proyecto',
-      checking: 'Comprobando',
-      online: 'Online',
-      offline: 'Sin respuesta',
-      lastPush: 'último push',
-    },
+    updated: 'Actualizado',
   },
   desk: {
     close: 'Cerrar panel',
@@ -67,7 +55,6 @@ const es = {
   },
   summary: {
     open: 'Resumen en 30 s',
-    eyebrow: 'Para ir rápido',
     title: 'Mario en 30 segundos',
     close: 'Cerrar resumen',
   },
@@ -136,12 +123,6 @@ const en: typeof es = {
     projects: 'View projects',
     cv: 'Download CV',
     cvSr: ' as PDF',
-    highlights: 'Highlights',
-    stats: {
-      tests: 'automated tests',
-      internship: 'frontend internship',
-      english: 'certified English',
-    },
   },
   cvFile: '/CV-Mario-Diaz-Gonzalez-EN.pdf',
   experience: { title: 'Experience', newTab: ' (opens in a new tab)' },
@@ -154,13 +135,7 @@ const en: typeof es = {
     demoSr: (title: string) => ` of ${title}`,
     download: 'Download',
     downloadSr: (title: string) => ` ${title} for Windows`,
-    status: {
-      label: 'Project status',
-      checking: 'Checking',
-      online: 'Online',
-      offline: 'Not responding',
-      lastPush: 'last push',
-    },
+    updated: 'Updated',
   },
   desk: {
     close: 'Close panel',
@@ -179,7 +154,6 @@ const en: typeof es = {
   },
   summary: {
     open: '30-second summary',
-    eyebrow: 'The short version',
     title: 'Mario in 30 seconds',
     close: 'Close summary',
   },

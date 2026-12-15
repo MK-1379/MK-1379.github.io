@@ -4,7 +4,7 @@ import { useLocale } from '@/i18n/locale'
 import TechIcon from '@/components/TechIcon.vue'
 import ProjectStatus from '@/components/ProjectStatus.vue'
 import WordReveal from '@/components/WordReveal.vue'
-import { CodeIcon, DownloadIcon, ExternalLinkIcon } from '@animateicons/vue/lucide'
+import { DownloadIcon } from '@animateicons/vue/lucide'
 import AnimatedIcon from '@/components/AnimatedIcon.vue'
 
 const { t, tr } = useLocale()
@@ -70,8 +70,7 @@ function resetShot(event: PointerEvent) {
               :class="project.image ? 'lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-12' : ''"
             >
               <div class="min-w-0">
-                <p class="font-mono text-sm text-muted">{{ tr(project.context) }}</p>
-                <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-text md:text-3xl">
+                <h3 class="font-display text-2xl font-bold tracking-tight text-text md:text-3xl">
                   {{ project.title }}
                 </h3>
                 <ProjectStatus :project="project" />
@@ -100,7 +99,6 @@ function resetShot(event: PointerEvent) {
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    <AnimatedIcon :icon="ExternalLinkIcon" />
                     {{ t.projects.demo }}<span class="sr-only">{{ t.projects.demoSr(project.title) }}</span>
                   </a>
                   <a
@@ -109,7 +107,6 @@ function resetShot(event: PointerEvent) {
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 rounded-md border border-muted/40 px-4 py-2 text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    <AnimatedIcon :icon="CodeIcon" />
                     {{ t.projects.code }}<span class="sr-only">{{ t.projects.codeSr(project.title) }}</span>
                   </a>
                   <a

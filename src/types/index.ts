@@ -3,12 +3,8 @@ import type { Localized } from '@/i18n/locale'
 export interface Profile {
   name: string
   role: Localized
-  location: string
-  status: Localized
-  availability?: Localized
   tagline: Localized
   summary: Localized[]
-  automatedTests: number
   email: string
   github: string
   linkedin: string
@@ -34,13 +30,11 @@ export interface ProjectImage {
 export interface Project {
   slug: string
   title: string
-  context: Localized
   summary: Localized
   highlights: Localized[]
   stack: string[]
   repo: string
   demo?: string
-  hosting?: string
   download?: string
   image?: ProjectImage
 }
