@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { profile } from '@/data/profile'
-import { experience } from '@/data/experience'
-import { languages } from '@/data/languages'
 import { useLocale } from '@/i18n/locale'
 import DeskScene from '@/components/DeskScene.vue'
 import DeskStatic from '@/components/DeskStatic.vue'
 import QuickSummary from '@/components/QuickSummary.vue'
-import { ArrowRightIcon, FileDownIcon, GithubIcon } from '@animateicons/vue/lucide'
+import { FileDownIcon, GithubIcon } from '@animateicons/vue/lucide'
 import AnimatedIcon from '@/components/AnimatedIcon.vue'
 import { vMagnetic } from '@/directives/magnetic'
 
@@ -26,26 +24,6 @@ function moveSpot(event: PointerEvent) {
 function hideSpot() {
   spotlight.value?.classList.remove('is-active')
 }
-
-const testCount = ref(profile.automatedTests)
-const internship = experience[0]
-const english = languages.find((language) => language.name.en === 'English')
-
-function countTests() {
-  const target = profile.automatedTests
-  const duration = 900
-  let start = 0
-  testCount.value = 0
-  function step(timestamp: number) {
-    start ||= timestamp + 850
-    const progress = Math.min(1, Math.max(0, (timestamp - start) / duration))
-    testCount.value = Math.round(target * (1 - (1 - progress) ** 3))
-    if (progress < 1) countFrame = requestAnimationFrame(step)
-  }
-  countFrame = requestAnimationFrame(step)
-}
-
-let countFrame = 0
 
 const sceneReady = ref(false)
 const sceneFailed = ref(false)
@@ -83,11 +61,9 @@ function scrambleRole() {
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   scrambleRole()
-  countTests()
 })
 onBeforeUnmount(() => {
   cancelAnimationFrame(frameId)
-  cancelAnimationFrame(countFrame)
 })
 </script>
 
@@ -124,11 +100,7 @@ onBeforeUnmount(() => {
 
     <div class="pointer-events-none relative z-10 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
       <div class="pointer-events-auto md:max-w-xl">
-        <p class="animate-rise font-mono text-sm text-accent">
-          {{ tr(profile.status) }} · {{ profile.location }}
-        </p>
-
-        <h1 class="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-text md:text-5xl">
+        <h1 class="font-display text-4xl font-bold leading-tight tracking-tight text-text md:text-5xl">
           <span class="sr-only">{{ profile.name }}</span>
           <span aria-hidden="true">
             <template v-for="(word, wordIndex) in nameWords" :key="wordIndex">
@@ -156,18 +128,6 @@ onBeforeUnmount(() => {
         </h1>
 
         <p
-          v-if="profile.availability"
-          class="animate-rise mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400"
-          style="animation-delay: 500ms"
-        >
-          <span class="relative flex size-2" aria-hidden="true">
-            <span class="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping"></span>
-            <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
-          </span>
-          {{ tr(profile.availability) }}
-        </p>
-
-        <p
           class="animate-rise mt-6 text-lg text-muted md:max-w-md"
           style="animation-delay: 650ms"
         >
@@ -184,7 +144,6 @@ onBeforeUnmount(() => {
             class="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {{ t.hero.projects }}
-            <AnimatedIcon :icon="ArrowRightIcon" />
           </a>
           <a
             v-magnetic
@@ -207,28 +166,6 @@ onBeforeUnmount(() => {
           </a>
           <QuickSummary />
         </div>
-
-        <dl
-          class="animate-rise mt-10 flex flex-wrap gap-x-8 gap-y-4"
-          style="animation-delay: 850ms"
-          :aria-label="t.hero.highlights"
-        >
-          <div class="border-l-2 border-accent/60 pl-3">
-            <dt class="sr-only">{{ t.hero.stats.tests }}</dt>
-            <dd class="font-display text-2xl font-bold tabular-nums text-text">+{{ testCount }}</dd>
-            <dd class="text-sm text-muted" aria-hidden="true">{{ t.hero.stats.tests }}</dd>
-          </div>
-          <div v-if="internship" class="border-l-2 border-accent-2/60 pl-3">
-            <dt class="sr-only">{{ t.hero.stats.internship }}</dt>
-            <dd class="font-display text-2xl font-bold text-text">{{ internship.company }}</dd>
-            <dd class="text-sm text-muted" aria-hidden="true">{{ t.hero.stats.internship }}</dd>
-          </div>
-          <div v-if="english" class="border-l-2 border-accent-3/60 pl-3">
-            <dt class="sr-only">{{ t.hero.stats.english }}</dt>
-            <dd class="font-display text-2xl font-bold text-text">{{ tr(english.level) }}</dd>
-            <dd class="text-sm text-muted" aria-hidden="true">{{ t.hero.stats.english }}</dd>
-          </div>
-        </dl>
 
         <DeskStatic compact class="mt-12 md:hidden" />
       </div>

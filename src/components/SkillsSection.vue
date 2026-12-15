@@ -125,9 +125,9 @@ onBeforeUnmount(() => observer?.disconnect())
         </h3>
         <ul class="mt-4 space-y-2 text-muted">
           <li v-for="language in languages" :key="language.name.es">
-            <span class="font-semibold text-text">{{ tr(language.name) }}</span>
-            · {{ tr(language.level) }}<template v-if="language.credentials">:
-              {{ language.credentials.map((credential) => tr(credential)).join(' · ') }}</template>
+            <span class="font-semibold text-text">{{ tr(language.name) }}</span>,
+            {{ tr(language.level) }}<template v-if="language.credentials">:
+              {{ language.credentials.map((credential) => tr(credential)).join(', ') }}</template>
           </li>
         </ul>
       </div>

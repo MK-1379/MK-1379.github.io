@@ -15,9 +15,9 @@ Personal portfolio of Mario Díaz González, a 2nd-year Web Application Developm
 - **Works without WebGL too.** On mobile, without a hardware GPU or with `prefers-reduced-motion`, the 3D scene is replaced by a static image with accessible buttons, so nobody gets a blank hero.
 - **Bilingual (ES/EN)** with a language toggle; every text lives in typed `{ es, en }` objects.
 - **Command palette** (`Ctrl + K`) to jump to any section, project or action from the keyboard.
-- **30-second summary** dialog for recruiters who only have half a minute.
-- **Live project status:** each project card shows when its repo was last updated (GitHub API, cached per session) and whether its demo is online.
-- **Motion with purpose:** animated icons, word-by-word section titles, scroll-drawn timeline, project screenshots revealed on scroll and a circular theme transition with the View Transitions API. All of it respects `prefers-reduced-motion`.
+- A **30-second summary** dialog with the key facts.
+- Each project shows when its repo was last updated (GitHub API, cached per session).
+- **Animations:** animated icons, word-by-word section titles, scroll-drawn timeline, project screenshots revealed on scroll and a circular theme transition with the View Transitions API. All of it respects `prefers-reduced-motion`.
 - **Prerendered with `vite-ssg`**, so the HTML already contains the content (fast first paint, good SEO), plus `robots.txt`, `sitemap.xml`, Open Graph tags and a custom 404 page.
 - **Light and dark themes** saved in `localStorage` and applied before the first paint, so there is no flash.
 - **Automatic deploy** to GitHub Pages with GitHub Actions on every push to `main`.

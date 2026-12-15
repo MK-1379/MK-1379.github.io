@@ -1,7 +1,5 @@
 import { onMounted, ref } from 'vue'
 
-export type Reachability = 'checking' | 'online' | 'offline'
-
 const CACHE_KEY = 'repo-pushed-at'
 
 function repoPath(url: string) {
@@ -39,19 +37,6 @@ async function fetchPushedAt(repo: string): Promise<string | null> {
   }
 }
 
-async function isReachable(url: string) {
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 8000)
-  try {
-    await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal })
-    return true
-  } catch {
-    return false
-  } finally {
-    clearTimeout(timeout)
-  }
-}
-
 function afterLoadWhenIdle(task: () => void) {
   function schedule() {
     if ('requestIdleCallback' in window) window.requestIdleCallback(task, { timeout: 3000 })
@@ -61,20 +46,15 @@ function afterLoadWhenIdle(task: () => void) {
   else window.addEventListener('load', schedule, { once: true })
 }
 
-export function useProjectStatus(repo: string, demo?: string) {
+export function useProjectStatus(repo: string) {
   const pushedAt = ref<Date | null>(null)
-  const reachability = ref<Reachability>('checking')
 
   async function check() {
-    const [pushed, reachable] = await Promise.all([
-      fetchPushedAt(repoPath(repo)),
-      demo ? isReachable(demo) : Promise.resolve(false),
-    ])
+    const pushed = await fetchPushedAt(repoPath(repo))
     pushedAt.value = pushed ? new Date(pushed) : null
-    reachability.value = reachable ? 'online' : 'offline'
   }
 
   onMounted(() => afterLoadWhenIdle(check))
 
-  return { pushedAt, reachability }
+  return { pushedAt }
 }
