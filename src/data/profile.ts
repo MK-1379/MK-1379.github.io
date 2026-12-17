@@ -4,8 +4,8 @@ export const profile: Profile = {
   name: 'Mario Díaz González',
   role: { es: 'Desarrollador Frontend Junior', en: 'Junior Frontend Developer' },
   tagline: {
-    es: 'Estudio 2º de DAW en Logroño. Desarrollo interfaces web modernas, responsive y accesibles con React, TypeScript y Vue, y sé conectarlas a un backend con Node.js.',
-    en: "I'm a 2nd-year Web Development student in Logroño. I build modern, responsive and accessible web interfaces with React, TypeScript and Vue, and I can connect them to a Node.js backend.",
+    es: 'Estudio 2º de DAW en Logroño. Desarrollo interfaces web modernas, responsive y accesibles con React, TypeScript y Vue, y las conecto a un backend con Node.js.',
+    en: "I'm a 2nd-year Web Development student in Logroño. I build modern, responsive and accessible web interfaces with React, TypeScript and Vue, and I connect them to a Node.js backend.",
   },
   summary: [
     {
